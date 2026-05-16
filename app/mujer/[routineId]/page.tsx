@@ -2,8 +2,9 @@ import ExercisePlan from "@/components/ExercisePlan";
 import { getRoutine } from "@/app/data/routines";
 import { notFound } from "next/navigation";
 
-export default function MujerRoutinePage({ params }: { params: { routineId: string } }) {
-  const routine = getRoutine("mujer", params.routineId);
+export default async function MujerRoutinePage({ params }: { params: Promise<{ routineId: string }> }) {
+  const { routineId } = await params;
+  const routine = getRoutine("mujer", routineId);
   if (!routine) notFound();
 
   return (
